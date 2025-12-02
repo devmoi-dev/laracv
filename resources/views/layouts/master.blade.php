@@ -33,6 +33,7 @@
 </body>
 
 </html>
+<<<<<<< HEAD
 
 <script>
     setInterval(function() {
@@ -41,3 +42,35 @@
     }, 5000);
 
 </script>
+=======
+<script>
+    function refresh_notification() {
+        $.ajax({
+            url: "/unreadNotifications_count",
+            success: function(response) {
+                $('#unreadNotifications_count').text(response);
+            }
+        });
+    }
+    refresh_notification();
+    setInterval(function() {
+        refresh_notification()
+    }, 10000);
+
+</script>
+
+<script src="https://js.pusher.com/7.0/pusher.min.js"></script>
+
+<script>
+    Pusher.logToConsole = true;
+
+    var pusher = new Pusher('65c61543fa887454fc57', {
+        cluster: 'mt1'
+    });
+
+</script>
+
+
+<!-- pusherNotifications -->
+<script src="{{ URL::asset('assets/js/pusherNotifications.js') }}"></script>
+>>>>>>> 4fe9c01 (first commit)

@@ -201,6 +201,7 @@
                                             href="\MarkAsRead_all">تعين قراءة الكل</a></span>
                                 </div>
                                 <p class="dropdown-title-text subtext mb-0 text-white op-6 pb-0 tx-12 ">
+<<<<<<< HEAD
                                 <h6 style="color: yellow" id="notifications_count">
                                     {{ auth()->user()->unreadNotifications->count() }}
                                 </h6>
@@ -225,6 +226,28 @@
                                 @endforeach
 
                             </div>
+=======
+                                <h6 style="color: yellow" data-count="9">9</h6>
+                                </p>
+                            </div>
+                            @foreach (auth()->user()->unreadNotifications as $notification)
+                                <div class="main-notification-list Notification-scroll">
+                                    <a class="d-flex p-3 border-bottom"
+                                        href="{{ url('InvoicesDetails') }}/{{ $notification->data['id'] }}">
+                                        <div class="notifyimg bg-pink">
+                                            <i class="la la-file-alt text-white"></i>
+                                        </div>
+                                        <div class="mr-3">
+                                            <h5 class="notification-label mb-1">{{ $notification->data['title'] }}
+                                                {{ $notification->data['user'] }}
+                                            </h5>
+                                            <div class="notification-subtext">{{ $notification->created_at }}</div>
+                                        </div>
+                                    </a>
+                                </div>
+                            @endforeach
+
+>>>>>>> 4fe9c01 (first commit)
                         </div>
                     </div>
 

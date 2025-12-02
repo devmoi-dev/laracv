@@ -83,4 +83,27 @@ Route::get('unreadNotifications_count', 'InvoicesController@unreadNotifications_
 Route::get('unreadNotifications', 'InvoicesController@unreadNotifications')->name('unreadNotifications');
 
 
+<<<<<<< HEAD
 Route::get('/{page}', 'AdminController@index');
+=======
+Route::get('home_xx', function () {
+   
+    return view('home_xx');
+});
+
+
+Route::get('test', function () {
+
+    $data =[
+
+      'id_user'=>1,
+       'username'=>'samirgamal',
+       'age'=>32,
+        
+    ];
+    event(new App\Events\StatusLiked($data));
+    return "Event has been sent!";
+});
+
+Route::get('/{page}', 'AdminController@index');
+>>>>>>> 4fe9c01 (first commit)
